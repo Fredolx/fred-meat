@@ -25,7 +25,7 @@ pub fn init_logger() {
 
     #[cfg(target_os = "android")]
     {
-        if let Ok(android_layer) = tracing_android::layer("fred-tv-lib") {
+        if let Ok(android_layer) = tracing_android::layer("fred-meat-lib") {
             let subscriber = registry.with(android_layer);
             let _ = tracing::subscriber::set_global_default(subscriber);
         } else {
@@ -35,7 +35,7 @@ pub fn init_logger() {
 
     #[cfg(target_os = "ios")]
     {
-        let ios_layer = tracing_oslog::OsLogger::new("dev.fredol.open-tv", "default");
+        let ios_layer = tracing_oslog::OsLogger::new("dev.fredol.fred_meat", "default");
         let subscriber = registry.with(ios_layer);
         let _ = tracing::subscriber::set_global_default(subscriber);
     }
