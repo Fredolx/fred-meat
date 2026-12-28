@@ -18,8 +18,7 @@ Future<void> main() async {
       developer.log(
         "Failed to initialize NativeBridge",
         error: e,
-        stackTrace: stack,
-        name: "dev.fredol.open-tv",
+        stackTrace: stack
       );
     }
   }
