@@ -23,3 +23,5 @@ target
 /third_party/btleplug/src/droidplug/java/build/
 /third_party/btleplug/src/droidplug/java/.gradle/
 /third_party/btleplug/src/droidplug/java/local.properties
+
+jniLibs
