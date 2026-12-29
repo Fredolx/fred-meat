@@ -32,6 +32,8 @@ tokio-util = "0.7"
 tracing-android = "0.2"
 btleplug = "=0.12.0"
 
+uuid = "1"
+
 [target.'cfg(target_os = "android")'.dependencies]
 btleplug = { version = "=0.12.0", features = ["jni"] }
 jni = "0.19"
@@ -44,6 +46,7 @@ tracing-oslog = "0.2"
 [package.metadata.commands]
 build-linux = "cargo build --release && mkdir -p flutter/linux/libs && cp target/release/libfred_meat_lib.so flutter/linux/libs/"
 build-windows = "cargo build --release && (if not exist flutter\\windows\\libs mkdir flutter\\windows\\libs) && copy /y target\\release\\fred_meat_lib.dll flutter\\windows\\libs\\"
+log-android = "adb logcat -s fred-meat-lib:I"
 # cargo install cargo-ndk
 # rustup target add \
 #    aarch64-linux-android \
