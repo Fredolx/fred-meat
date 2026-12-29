@@ -9,6 +9,10 @@ use std::sync::Mutex;
 use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
 
+use uuid::Uuid;
+
+const MEATER_SERVICE_UUID: Uuid = Uuid::from_u128(0xa75cc7fc_c956_488f_ac2a_2dbc08b63a04);
+
 struct ScanHandle {
     token: CancellationToken,
     task: JoinHandle<()>,
@@ -23,8 +27,7 @@ pub async fn start_scan() -> Result<()> {
     let adapters = btleplug::api::Manager::adapters(&manager).await?;
     let central = adapters.into_iter().nth(0).context("no adapters found")?;
     let events = central.events().await?;
-    central.start_scan(ScanFilter::default()).await?;
-
+    central.start_scan(ScanFilter { services: vec![MEATER_SERVICE_UUID] }).await?;
     let token = CancellationToken::new();
     let task = crate::c::spawn(run_scan_loop(central, events, token.clone()));
     *SCAN.lock().unwrap() = Some(ScanHandle { token, task });
