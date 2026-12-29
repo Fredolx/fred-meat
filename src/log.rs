@@ -25,7 +25,7 @@ pub fn init_logger() {
 
     #[cfg(target_os = "android")]
     {
-        if let Ok(android_layer) = tracing_android::layer("fred-tv-lib") {
+        if let Ok(android_layer) = tracing_android::layer("fred-meat-lib") { 
             let subscriber = registry.with(android_layer);
             let _ = tracing::subscriber::set_global_default(subscriber);
         } else {
